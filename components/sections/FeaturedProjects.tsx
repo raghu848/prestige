@@ -1,8 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import PropertyCard from '@/components/ui/PropertyCard'
-import SectionHeader from '@/components/ui/SectionHeader'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import ShowcaseStack from './ShowcaseStack'
 
 const FALLBACK_PROPERTIES = [
   {
@@ -85,33 +82,5 @@ export default async function FeaturedProjects() {
     properties = FALLBACK_PROPERTIES;
   }
 
-  return (
-    <section className="py-24 bg-gradient-to-b from-slate-950 via-[#0a0f24] to-slate-950 overflow-hidden relative z-10">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[150px] pointer-events-none z-0" />
-
-      <div className="container-custom relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <SectionHeader
-            title="Featured Properties"
-            subtitle="Exclusive selection of our most premium listings"
-          />
-          <Link
-            href="/properties"
-            className="group flex items-center text-amber-400 font-bold hover:text-amber-300 transition-colors no-underline text-sm uppercase tracking-wider"
-          >
-            Explore All Properties
-            <ArrowRight className="ml-2 transform group-hover:translate-x-1 transition-transform" size={18} />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {properties?.map((property) => (
-            <PropertyCard key={property.id} property={property} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+  return <ShowcaseStack properties={properties} />
 }

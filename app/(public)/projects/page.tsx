@@ -1,3 +1,4 @@
+import PageHero from '@/components/cinematic/PageHero'
 import { createClient } from '@/lib/supabase/server'
 import ProjectCard from '@/components/projects/ProjectCard'
 import ProjectFilters from '@/components/projects/ProjectFilters'
@@ -70,18 +71,9 @@ export default async function ProjectsPage(props: {
   }))
 
   return (
-    <div className="pt-20 min-h-screen bg-gray-50/50">
-      <ConstructionScroll />
+    <div className="min-h-screen bg-prestige-cream">
+      <PageHero eyebrow="Our portfolio" title="Exclusive projects" subtitle="Architecture and residential developments across Chandigarh." image="/images/portfolio_day.jpg" />
       <div className="container-custom py-12">
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-6xl font-[family-name:var(--font-playfair)] font-bold text-prestige-navy mb-4">
-            Exclusive <span className="text-prestige-gold">Projects</span>
-          </h1>
-          <p className="text-lg text-gray-500 font-[family-name:var(--font-outfit)] max-w-2xl">
-            Discover our collection of premium architectural masterpieces and luxury residential developments.
-          </p>
-        </div>
-
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Filters Sidebar */}
           <aside className="lg:w-1/4">
@@ -127,6 +119,7 @@ export default async function ProjectsPage(props: {
           </main>
         </div>
       </div>
+      <ConstructionScroll />
     </div>
   )
 }

@@ -1,11 +1,11 @@
+import PageHero from '@/components/cinematic/PageHero'
+
 export default function PrivacyPage() {
   return (
-    <div className="pt-20 min-h-screen bg-white">
+    <div className="min-h-screen bg-prestige-cream">
+      <PageHero eyebrow="Legal" title="Privacy" subtitle="How we collect and protect your information." image="/images/9d5db6cd-62b8-4eea-8faa-37b323c7ac23.png" />
       <div className="container-custom py-12">
         <div className="max-w-4xl mx-auto prose">
-          <h1 className="text-4xl font-display font-bold text-prestige-navy mb-8">
-            Privacy Policy
-          </h1>
           
           <p className="text-gray-600 mb-6">
             <strong>Last Updated:</strong> {new Date().toLocaleDateString()}

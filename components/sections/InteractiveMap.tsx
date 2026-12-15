@@ -100,7 +100,7 @@ export default function InteractiveMap() {
   }, [])
 
   return (
-    <section className="section-padding bg-gradient-to-b from-[#020617] to-slate-950 relative overflow-hidden z-10">
+    <section className="section-padding bg-slate-950 relative overflow-hidden z-10">
       <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[150px] pointer-events-none z-0" />
 
       <div className="container-custom relative z-10">
@@ -112,8 +112,9 @@ export default function InteractiveMap() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-              Explore Our Locations
+            <span className="eyebrow">Where we build</span>
+            <h2 className="display-xl mt-4 mb-8 text-slate-50">
+              Find us on <em className="text-amber-400">the map</em>
             </h2>
             <p className="text-xl text-slate-450 mb-8 font-light leading-relaxed">
               Discover premium properties across prime locations. Whether you're looking for a luxury home, a strategic commercial space, or a leasing opportunity, our map helps you find the perfect spot.
@@ -148,10 +149,11 @@ export default function InteractiveMap() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="h-[500px] rounded-3xl overflow-hidden shadow-2xl relative z-0 border border-amber-500/20 p-1 bg-slate-900/40 backdrop-blur-md dark-map"
+            data-lenis-prevent
+            className="h-[560px] rounded-t-[14rem] rounded-b-3xl overflow-hidden shadow-2xl relative z-0 border border-amber-500/20 p-1 bg-slate-900/40 backdrop-blur-md dark-map"
           >
             {isMounted && (
-              <MapContainer center={[center.lat, center.lng]} zoom={12} style={{ height: '100%', width: '100%', borderRadius: '1.25rem' }}>
+              <MapContainer center={[center.lat, center.lng]} zoom={12} style={{ height: '100%', width: '100%', borderRadius: 'inherit' }}>
                 <LeafletIconFix />
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

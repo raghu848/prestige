@@ -24,21 +24,16 @@ export default function HeroSection() {
   if (!mounted) return null
 
   return (
-    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-slate-950">
+    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-black">
       {/* Canvas Particle & Glow Animation */}
       <InteractiveBackground />
 
       {/* BACKGROUND LAYER: Dynamic Zoom & Parallax */}
       <div className="absolute inset-0 z-0">
-        <motion.div
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 10, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
-          className="absolute inset-0 bg-[url('/real.webp')] bg-cover bg-center"
-        />
-        {/* Modern Multi-Layer Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-slate-900/20 to-slate-950/90" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#020617_100%)] opacity-60" />
+        <div className="absolute inset-0 bg-[url('/images/f3a27514-1d17-4e38-b403-fce06b7c73b7.png')] md:bg-[url('/images/9d5db6cd-62b8-4eea-8faa-37b323c7ac23.png')] bg-[size:auto_90%] md:bg-[size:auto_82%] bg-bottom bg-no-repeat" />
+        {/* Modern Multi-Layer Overlay - optimized for sharpness */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#000000_100%)] opacity-35" />
       </div>
 
       {/* CONTENT GRID */}
@@ -52,17 +47,17 @@ export default function HeroSection() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-4"
           >
-            <h1 className="text-white text-6xl md:text-8xl lg:text-9xl font-light font-[family-name:var(--font-playfair)] tracking-tight leading-none">
+            <h1 className="text-white text-6xl md:text-8xl lg:text-9xl font-cormorant-garamond-italic tracking-tight leading-none">
               Prestige
             </h1>
-            <p className="text-slate-350 text-lg md:text-xl lg:text-2xl font-light tracking-[0.2em] font-[family-name:var(--font-outfit)] uppercase max-w-xl mx-auto lg:mx-0">
+            <p className="text-slate-350 text-lg md:text-xl lg:text-2xl font-light tracking-[0.2em] font-montserrat uppercase max-w-xl mx-auto lg:mx-0">
               Curated Residences For Refined Living
             </p>
             
             <div className="pt-6">
               <Link 
                 href="/projects" 
-                className="group inline-flex items-center gap-3 text-white hover:text-amber-300 font-bold tracking-[0.2em] uppercase text-xs border-b border-white/20 hover:border-amber-300/50 pb-2 transition-all duration-300 no-underline"
+                className="group inline-flex items-center gap-3 text-white hover:text-amber-300 font-semibold tracking-[0.2em] font-montserrat uppercase text-xs border-b border-white/20 hover:border-amber-300/50 pb-2 transition-all duration-300 no-underline"
               >
                 Explore Collection
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300 text-amber-300" />
@@ -96,7 +91,7 @@ export default function HeroSection() {
                       className="flex items-center justify-between no-underline w-full py-2"
                     >
                       <span
-                        className={`text-4xl md:text-5xl lg:text-6xl font-light font-[family-name:var(--font-playfair)] tracking-tight transition-all duration-500 ${
+                        className={`text-4xl md:text-5xl lg:text-6xl font-cormorant-garamond-italic tracking-tight transition-all duration-500 ${
                           isHovered 
                             ? 'text-amber-300 pl-4' 
                             : isDimmed 

@@ -1,3 +1,4 @@
+import Parallax from '@/components/cinematic/Parallax'
 import { createClient } from '@/lib/supabase/server'
 import SafeImage from '@/components/ui/SafeImage'
 import Link from 'next/link'
@@ -41,9 +42,10 @@ export default async function ProjectDetailPage({
     }
 
     return (
-        <div className="min-h-screen bg-white pt-20">
+        <div className="min-h-screen bg-prestige-cream">
             {/* Hero Banner */}
             <section className="relative h-[70vh] w-full overflow-hidden">
+                <Parallax>
                 <SafeImage
                     src={property.featured_image}
                     alt={property.title}
@@ -51,6 +53,7 @@ export default async function ProjectDetailPage({
                     className="object-cover"
                     priority
                 />
+                </Parallax>
                 <div className="absolute inset-0 bg-gradient-to-t from-prestige-navy via-prestige-navy/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 py-16">
                     <div className="container-custom">
@@ -58,7 +61,7 @@ export default async function ProjectDetailPage({
                             <span className="inline-block bg-prestige-gold text-prestige-navy px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 shadow-xl">
                                 {property.property_type}
                             </span>
-                            <h1 className="text-4xl md:text-7xl font-[family-name:var(--font-playfair)] font-bold text-white mb-6 drop-shadow-2xl">
+                            <h1 className="text-4xl md:text-7xl font-playfair-italic text-white mb-6 drop-shadow-2xl">
                                 {property.title}
                             </h1>
                             <div className="flex flex-wrap items-center gap-6 text-white/90">

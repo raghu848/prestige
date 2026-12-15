@@ -1,3 +1,4 @@
+import PageHero from '@/components/cinematic/PageHero'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import SafeImage from '@/components/ui/SafeImage'
@@ -22,27 +23,8 @@ export default async function BlogPage() {
   }
 
   return (
-    <div className="pt-20 min-h-screen bg-gray-50/30">
-      {/* Hero Section */}
-      <section className="relative h-[45vh] flex items-center bg-prestige-navy overflow-hidden">
-        {/* Decoration */}
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-prestige-gold/5 skew-x-12 transform translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-1/4 h-1/2 bg-prestige-gold/5 -skew-x-12 transform -translate-x-1/2" />
-
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl">
-            <span className="inline-block px-4 py-1 bg-prestige-gold/10 text-prestige-gold rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-prestige-gold/20">
-              Knowledge Base
-            </span>
-            <h1 className="text-5xl md:text-7xl font-[family-name:var(--font-playfair)] font-bold text-white mb-6">
-              Insights & <span className="text-prestige-gold underline decoration-prestige-gold/30 underline-offset-8">Perspectives</span>
-            </h1>
-            <p className="text-xl text-gray-400 font-[family-name:var(--font-outfit)] max-w-xl leading-relaxed">
-              Expert analysis on real estate trends, architectural movements, and luxury lifestyle within the heart of the city.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="min-h-screen bg-prestige-cream">
+      <PageHero eyebrow="Journal" title="Insights" subtitle="Analysis on real estate trends, architecture and living well." image="/images/9d5db6cd-62b8-4eea-8faa-37b323c7ac23.png" />
 
       {/* Blog Posts Grid */}
       <section className="py-24">
@@ -60,9 +42,9 @@ export default async function BlogPage() {
               {posts.map((post) => (
                 <article
                   key={post.id}
-                  className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col"
+                  className="group flex flex-col border-t border-slate-950/20 pt-6"
                 >
-                  <div className="relative h-64 overflow-hidden">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem]">
                     <SafeImage
                       src={post.featured_image_url}
                       alt={post.title}
@@ -72,7 +54,7 @@ export default async function BlogPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-prestige-navy/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
 
-                  <div className="p-8 flex-grow flex flex-col">
+                  <div className="pt-6 flex-grow flex flex-col">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-8 h-[1px] bg-prestige-gold" />
                       <span className="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center">
@@ -85,7 +67,7 @@ export default async function BlogPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-2xl font-bold text-prestige-navy mb-4 group-hover:text-prestige-gold transition-colors line-clamp-2">
+                    <h2 className="text-3xl text-slate-950 mb-4 group-hover:text-prestige-gold transition-colors line-clamp-2">
                       {post.title}
                     </h2>
 
@@ -99,7 +81,7 @@ export default async function BlogPage() {
                         className="inline-flex items-center text-prestige-navy font-bold group/link"
                       >
                         <span className="relative pb-1">
-                          Read Masterpiece
+                          Read article
                           <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-prestige-gold group-hover/link:w-full transition-all duration-300" />
                         </span>
                         <div className="ml-3 w-10 h-10 border border-gray-100 rounded-full flex items-center justify-center group-hover/link:bg-prestige-gold group-hover/link:border-prestige-gold group-hover/link:text-prestige-navy transition-all">

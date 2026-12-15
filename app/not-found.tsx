@@ -2,15 +2,17 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Home, ArrowLeft } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="pt-20 min-h-screen bg-gradient-to-br from-prestige-navy to-prestige-dark flex items-center justify-center">
+    <div className="relative pt-20 min-h-screen bg-slate-950 flex items-center justify-center overflow-hidden">
+      <Image src="/images/9d5db6cd-62b8-4eea-8faa-37b323c7ac23.png" alt="" fill sizes="100vw" className="object-cover opacity-30" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center text-white"
+        className="relative text-center text-white px-6"
       >
         <h1 className="text-9xl font-display font-bold mb-4">404</h1>
         <h2 className="text-4xl font-bold mb-4">Page Not Found</h2>
