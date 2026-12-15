@@ -1,5 +1,6 @@
 'use client'
 
+import PageHero from '@/components/cinematic/PageHero'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useForm } from 'react-hook-form'
@@ -8,6 +9,7 @@ import { z } from 'zod'
 import { Phone, Mail, MapPin, Send, MessageSquare } from 'lucide-react'
 import toast from 'react-hot-toast'
 import dynamic from 'next/dynamic'
+import { createClient } from '@/lib/supabase/client'
 
 const GoogleMap = dynamic(() => import('@/components/ui/GoogleMap'), { ssr: false })
 
@@ -40,69 +42,65 @@ export default function ContactPage() {
   const onSubmit = async (data: ContactFormData) => {
     setSubmitting(true)
     try {
-      // In a real app, this would submit to your API
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      const supabase = createClient()
+      if (supabase) {
+        let finalMessage = data.message;
+        if (data.inquiry_type && data.inquiry_type !== 'general') {
+          const typeStr = data.inquiry_type.charAt(0).toUpperCase() + data.inquiry_type.slice(1);
+          finalMessage = `[${typeStr} Inquiry] ${data.message}`;
+        }
+
+        const { error } = await supabase
+          .from('inquiries')
+          .insert([
+            {
+              name: data.name,
+              email: data.email,
+              phone: data.phone,
+              message: finalMessage,
+            },
+          ])
+
+        if (error) throw error
+      } else {
+        // Fallback or placeholder mode
+        console.log('Demo Form Submission:', data)
+        await new Promise(resolve => setTimeout(resolve, 1000))
+      }
+
       toast.success('Thank you for your inquiry! We will contact you soon.')
       reset()
-    } catch (error) {
-      toast.error('Failed to submit. Please try again.')
+    } catch (error: any) {
+      toast.error('Failed to submit: ' + (error.message || 'Please try again.'))
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <div className="pt-20 min-h-screen bg-white">
-      {/* Hero */}
-      <section className="relative h-[40vh] flex items-center justify-center bg-gradient-to-r from-prestige-navy to-prestige-dark">
-        <div className="container-custom text-center text-white">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-display font-bold mb-4"
-          >
-            Contact Us
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xl md:text-2xl"
-          >
-            Get in touch with our team
-          </motion.p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-prestige-cream">
+      <PageHero eyebrow="Visit us" title="Say hello" subtitle="Get in touch with our team." image="/images/portfolio_night.jpg" />
 
-      <div className="container-custom py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="container-custom py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Contact Forms */}
           <div>
-            <div className="flex space-x-4 mb-6">
+            <div className="flex flex-wrap gap-3 mb-6">
               <button
                 onClick={() => setFormType('general')}
-                className={`px-6 py-3 rounded-lg font-semibold transition-all ${formType === 'general'
-                    ? 'bg-prestige-gold text-prestige-navy'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
+                className={`rounded-full border px-6 py-3 text-sm font-semibold transition-colors ${formType === 'general' ? 'border-slate-950 bg-slate-950 text-slate-50' : 'border-slate-950/20 text-slate-700 hover:border-slate-950'}`}
               >
                 General Inquiry
               </button>
               <button
                 onClick={() => setFormType('consultation')}
-                className={`px-6 py-3 rounded-lg font-semibold transition-all ${formType === 'consultation'
-                    ? 'bg-prestige-gold text-prestige-navy'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
+                className={`rounded-full border px-6 py-3 text-sm font-semibold transition-colors ${formType === 'consultation' ? 'border-slate-950 bg-slate-950 text-slate-50' : 'border-slate-950/20 text-slate-700 hover:border-slate-950'}`}
               >
                 Project Consultation
               </button>
               <button
                 onClick={() => setFormType('agent')}
-                className={`px-6 py-3 rounded-lg font-semibold transition-all ${formType === 'agent'
-                    ? 'bg-prestige-gold text-prestige-navy'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
+                className={`rounded-full border px-6 py-3 text-sm font-semibold transition-colors ${formType === 'agent' ? 'border-slate-950 bg-slate-950 text-slate-50' : 'border-slate-950/20 text-slate-700 hover:border-slate-950'}`}
               >
                 Agent Signup
               </button>
@@ -112,9 +110,9 @@ export default function ContactPage() {
               key={formType}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-xl shadow-lg p-8"
+              className="py-4"
             >
-              <h2 className="text-2xl font-bold text-prestige-navy mb-6">
+              <h2 className="text-4xl text-slate-950 mb-6">
                 {formType === 'general' && 'General Inquiry'}
                 {formType === 'consultation' && 'Project Consultation'}
                 {formType === 'agent' && 'Agent Signup'}
@@ -128,7 +126,7 @@ export default function ContactPage() {
                     {...register('name')}
                     type="text"
                     placeholder="Your Name"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-prestige-gold"
+                    className="field"
                   />
                   {errors.name && (
                     <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
@@ -140,7 +138,7 @@ export default function ContactPage() {
                     {...register('email')}
                     type="email"
                     placeholder="Your Email"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-prestige-gold"
+                    className="field"
                   />
                   {errors.email && (
                     <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
@@ -152,7 +150,7 @@ export default function ContactPage() {
                     {...register('phone')}
                     type="tel"
                     placeholder="Your Phone"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-prestige-gold"
+                    className="field"
                   />
                   {errors.phone && (
                     <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>
@@ -164,7 +162,7 @@ export default function ContactPage() {
                     <input
                       type="number"
                       placeholder="Budget Range"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-prestige-gold"
+                      className="field"
                     />
                   </div>
                 )}
@@ -174,7 +172,7 @@ export default function ContactPage() {
                     {...register('message')}
                     placeholder="Your Message"
                     rows={6}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-prestige-gold"
+                    className="field"
                   />
                   {errors.message && (
                     <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>
@@ -184,7 +182,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full button-89 flex items-center justify-center"
+                  className="mt-6 flex w-full items-center justify-center rounded-full bg-slate-950 py-5 text-xs font-semibold uppercase tracking-[0.3em] text-slate-50 transition-colors hover:bg-amber-600"
                 >
                   {submitting ? (
                     'Submitting...'
@@ -201,8 +199,8 @@ export default function ContactPage() {
 
           {/* Contact Info & Map */}
           <div className="space-y-8">
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <h2 className="text-2xl font-bold text-prestige-navy mb-6">Office Details</h2>
+            <div className="py-4">
+              <h2 className="text-4xl text-slate-950 mb-6">Office Details</h2>
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
                   <MapPin className="text-prestige-gold mt-1" size={24} />
@@ -229,14 +227,14 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden h-96">
+            <div className="h-96 overflow-hidden rounded-t-[12rem] border border-slate-950/15">
               <GoogleMap
                 center={{ lat: 30.7333, lng: 76.7794 }}
                 zoom={15}
               />
             </div>
 
-            <div className="bg-prestige-cream rounded-xl p-6">
+            <div className="border-t border-slate-950/15 pt-8">
               <h3 className="text-xl font-bold text-prestige-navy mb-4">Quick Actions</h3>
               <div className="space-y-3">
                 <a

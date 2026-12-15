@@ -3,13 +3,23 @@
 @tailwind utilities;
 
 :root {
+  /* Two typefaces only: every older font variable points at one of them */
+  --font-playfair: var(--font-cormorant-garamond);
+  --font-cormorant: var(--font-cormorant-garamond);
+  --font-merriweather: var(--font-cormorant-garamond);
+  --font-dm-serif: var(--font-cormorant-garamond);
+  --font-bebas: var(--font-cormorant-garamond);
+  --font-outfit: var(--font-inter);
+  --font-open-sans: var(--font-inter);
+  --font-montserrat: var(--font-inter);
+
   --foreground-rgb: 255, 255, 255;
   --background-start-rgb: 3, 7, 18;
   --background-end-rgb: 3, 7, 18;
 
   /* Luxury Theme Colors - Enhanced (Tokens in tailwind.config.js) */
-  --prestige-navy: #0A1128;
-  --prestige-gold: #D4AF37;
+  --prestige-navy: #171411;
+  --prestige-gold: #B8875A;
   --prestige-gold-alt: #C4843B;
   --prestige-dark: #121212;
   --prestige-accent: #B08D57;
@@ -22,15 +32,20 @@
 @layer base {
   body {
     @apply bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden;
-    scroll-behavior: smooth;
+  }
+
+  input,
+  textarea,
+  select {
+    color: #171411 !important; /* Prestige Navy - Ensures all typed text is readable on white/light backgrounds */
   }
 
   h1,
   h2,
   h3,
   .font-display {
-    font-family: var(--font-merriweather), serif !important;
-    font-weight: 300 !important;
+    font-family: var(--font-merriweather), serif;
+    font-weight: 300;
     font-size: 24px;
     /* 18pt - No !important to allow overrides */
   }
@@ -47,6 +62,12 @@
     font-family: var(--font-playfair), serif;
   }
 
+  .font-playfair-italic {
+    font-family: var(--font-playfair), serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
   .font-merriweather {
     font-family: var(--font-merriweather), serif;
   }
@@ -61,6 +82,15 @@
 
   .font-cormorant-garamond {
     font-family: var(--font-cormorant-garamond), serif;
+  }
+
+  .font-cormorant-garamond-italic {
+    font-family: var(--font-cormorant-garamond), serif;
+    font-style: italic;
+  }
+
+  .font-montserrat {
+    font-family: var(--font-montserrat), sans-serif;
   }
 
   .font-bebas {
@@ -261,4 +291,58 @@
 .scrollbar-none {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+}
+
+/* Cinematic cloud layer */
+.cloud-layer {
+  position: absolute;
+  inset: -10% -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.012' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.90 0 0 0 0 0.84 2.2 0 0 0 -0.85'/%3E%3C/filter%3E%3Crect width='800' height='500' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 800px 500px;
+  animation: cloud-drift 90s linear infinite;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(800px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-layer { animation: none; }
+}
+
+/* Instrument Serif has a single weight: never fake a bold */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-cormorant-garamond), serif !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+}
+
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.4em] text-amber-500;
+}
+
+.display-xl {
+  font-size: clamp(2.75rem, 7vw, 6rem) !important;
+  line-height: 0.98;
+}
+
+/* underline form fields */
+.field {
+  @apply w-full border-0 border-b border-slate-950/25 bg-transparent px-0 py-4 text-base placeholder:text-gray-500 focus:border-amber-600 focus:outline-none;
+}
+
+.marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }

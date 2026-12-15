@@ -1,181 +1,78 @@
 'use client'
 
-import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Home, Building, Key, Check, ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
+import PageHero from '@/components/cinematic/PageHero'
 
 const services = [
   {
     id: 'residential',
-    icon: Home,
     title: 'Residential',
-    subtitle: 'Luxury Homes & Apartments',
+    subtitle: 'Luxury homes and apartments',
     description: 'Premium residential properties including luxury apartments, villas, and smart homes designed for modern living.',
     features: ['3-5BHK Villas', 'Smart Home Technology', 'Premium Finishes', 'World-Class Amenities'],
     idealFor: 'Families & Investors',
+    image: '/images/construction/frame_12.png',
   },
   {
     id: 'commercial',
-    icon: Building,
     title: 'Commercial',
-    subtitle: 'Grade-A Offices & Retail',
+    subtitle: 'Grade-A offices and retail',
     description: 'Strategic commercial spaces including Grade-A offices, retail outlets, and business hubs in prime locations.',
     features: ['Grade-A Offices', 'Retail Spaces', 'Modern Infrastructure', 'Strategic Locations'],
     idealFor: 'Businesses & Corporates',
+    image: '/images/portfolio_day.jpg',
   },
   {
     id: 'leasing',
-    icon: Key,
     title: 'Leasing',
-    subtitle: 'Flexible Terms & Furnished',
+    subtitle: 'Flexible terms, fully furnished',
     description: 'Premium furnished spaces available for lease with flexible terms, perfect for short and long-term requirements.',
     features: ['Fully Furnished', 'Flexible Terms', 'Short & Long-Term', 'Premium Locations'],
     idealFor: 'Corporates & Expats',
+    image: '/images/portfolio_night.jpg',
   },
 ]
 
 export default function ServicesPage() {
-  const [activeTab, setActiveTab] = useState('residential')
-
-  const activeService = services.find(s => s.id === activeTab) || services[0]
-  const Icon = activeService.icon
-
   return (
-    <div className="pt-20 min-h-screen bg-white">
-      {/* Hero */}
-      <section className="relative h-[40vh] flex items-center justify-center bg-gradient-to-r from-prestige-navy to-prestige-dark">
-        <div className="container-custom text-center text-white">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-display font-bold mb-4"
-          >
-            Our Services
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xl md:text-2xl"
-          >
-            Comprehensive real estate solutions for every need
-          </motion.p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-prestige-cream text-slate-950">
+      <PageHero eyebrow="What we do" title="Our services" subtitle="Real estate solutions for every need." image="/images/portfolio_night.jpg" />
 
-      {/* Tabs */}
-      <section className="section-padding">
-        <div className="container-custom">
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {services.map((service) => {
-              const ServiceIcon = service.icon
-              return (
-                <button
-                  key={service.id}
-                  onClick={() => setActiveTab(service.id)}
-                  className={`flex items-center space-x-3 px-6 py-4 rounded-xl transition-all ${activeTab === service.id
-                    ? 'bg-prestige-gold text-prestige-navy shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                >
-                  <ServiceIcon size={24} />
-                  <span className="font-semibold">{service.title}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Service Content */}
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-2xl shadow-xl p-8 md:p-12"
-          >
-            <div className="flex items-center space-x-4 mb-6">
-              <div className="bg-prestige-gold rounded-full p-4">
-                <Icon className="text-prestige-navy" size={32} />
-              </div>
-              <div>
-                <h2 className="text-3xl font-display font-bold text-prestige-navy">
-                  {activeService.title}
-                </h2>
-                <p className="text-gray-600">{activeService.subtitle}</p>
-              </div>
-            </div>
-
-            <p className="text-lg text-gray-700 mb-8">{activeService.description}</p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-xl font-bold text-prestige-navy mb-4">Key Features</h3>
-                <ul className="space-y-3">
-                  {activeService.features.map((feature, index) => (
-                    <li key={index} className="flex items-center space-x-3">
-                      <Check className="text-prestige-gold flex-shrink-0" size={20} />
-                      <span className="text-gray-700">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-prestige-navy mb-4">Ideal For</h3>
-                <p className="text-lg text-gray-700 mb-6">{activeService.idealFor}</p>
-                <Link
-                  href="/contact"
-                  className="button-89 inline-flex items-center text-decoration-none"
-                >
-                  Get Started
-                  <ArrowRight className="ml-2" size={20} />
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Comparison Table */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl font-display font-bold text-prestige-navy mb-4">
-              Service Comparison
-            </h2>
-          </motion.div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full bg-white rounded-xl shadow-lg overflow-hidden">
-              <thead className="bg-prestige-navy text-white">
-                <tr>
-                  <th className="px-6 py-4 text-left">Service</th>
-                  <th className="px-6 py-4 text-left">Key Features</th>
-                  <th className="px-6 py-4 text-left">Ideal For</th>
-                </tr>
-              </thead>
-              <tbody>
-                {services.map((service, index) => (
-                  <tr key={service.id} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                    <td className="px-6 py-4 font-semibold text-prestige-navy">{service.title}</td>
-                    <td className="px-6 py-4 text-gray-700">{service.features.join(', ')}</td>
-                    <td className="px-6 py-4 text-gray-700">{service.idealFor}</td>
-                  </tr>
+      {services.map((service, index) => (
+        <section key={service.id} id={service.id} className="section-padding border-b border-slate-950/15">
+          <div className="container-custom grid items-center gap-12 lg:grid-cols-2">
+            {/* the wrapper is observed: a fully clipped element never counts as in view */}
+            <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.2 }} className={index % 2 ? 'lg:order-last' : ''}>
+              <motion.div
+                variants={{ hidden: { clipPath: 'inset(100% 0 0 0)' }, shown: { clipPath: 'inset(0% 0 0 0)' } }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative aspect-[4/5] overflow-hidden rounded-t-full"
+              >
+                <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </motion.div>
+            </motion.div>
+            <div>
+              <span className="font-cormorant-garamond text-7xl text-amber-600">/0{index + 1}</span>
+              <h2 className="display-xl mt-4">{service.title}</h2>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.3em] text-amber-600">{service.subtitle}</p>
+              <p className="mt-6 max-w-lg leading-relaxed text-gray-600">{service.description}</p>
+              <ul className="mt-8 border-t border-slate-950/20">
+                {service.features.map((feature) => (
+                  <li key={feature} className="border-b border-slate-950/20 py-3 font-cormorant-garamond text-2xl">{feature}</li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+              <p className="mt-6 text-sm text-gray-600">Ideal for: <strong className="text-slate-950">{service.idealFor}</strong></p>
+              <Link href="/contact" className="group mt-8 inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.3em] no-underline">
+                Get started
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-slate-50 transition-colors group-hover:bg-amber-600"><ArrowUpRight size={18} /></span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
     </div>
   )
 }
-
-
-
-
-

@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import PropertyCard from '@/components/ui/PropertyCard'
-import SectionHeader from '@/components/ui/SectionHeader'
+import PageHero from '@/components/cinematic/PageHero'
 
 const FALLBACK_PROPERTIES = [
     {
@@ -85,26 +85,21 @@ export default async function PropertiesListingPage(props: {
     }
 
     return (
-        <div className="pt-32 pb-24 bg-gray-50 min-h-screen">
+        <div className="bg-slate-950 min-h-screen pb-24">
+            <PageHero eyebrow="Collection" title="Our properties" subtitle="A curated selection of estates across the city." image="/images/construction/frame_12.png" tone="dark" />
             <div className="container-custom">
-                <SectionHeader
-                    title="Our Properties"
-                    subtitle="Explore our curated collection of luxury estates across the city."
-                    align="center"
-                />
-
                 {/* Filters placeholder */}
                 <div className="mt-12 mb-12 flex flex-wrap justify-center gap-4">
-                    <button className="px-6 py-2 bg-prestige-navy text-white rounded-full font-bold shadow-lg">
+                    <button className="px-6 py-2 bg-amber-300 text-slate-950 rounded-full font-bold shadow-lg">
                         All
                     </button>
-                    <button className="px-6 py-2 bg-white text-prestige-navy border border-gray-200 rounded-full font-medium hover:border-prestige-gold transition-colors">
+                    <button className="px-6 py-2 bg-transparent text-slate-200 border border-white/15 rounded-full font-medium hover:border-prestige-gold transition-colors">
                         Apartments
                     </button>
-                    <button className="px-6 py-2 bg-white text-prestige-navy border border-gray-200 rounded-full font-medium hover:border-prestige-gold transition-colors">
+                    <button className="px-6 py-2 bg-transparent text-slate-200 border border-white/15 rounded-full font-medium hover:border-prestige-gold transition-colors">
                         Villas
                     </button>
-                    <button className="px-6 py-2 bg-white text-prestige-navy border border-gray-200 rounded-full font-medium hover:border-prestige-gold transition-colors">
+                    <button className="px-6 py-2 bg-transparent text-slate-200 border border-white/15 rounded-full font-medium hover:border-prestige-gold transition-colors">
                         Penthouses
                     </button>
                 </div>

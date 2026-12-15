@@ -1,4 +1,7 @@
-import HeroSection from '@/components/sections/HeroSection'
+import CinematicHero from '@/components/cinematic/CinematicHero'
+import StorySection from '@/components/cinematic/StorySection'
+import CategoryCards from '@/components/cinematic/CategoryCards'
+import ConstructionScroll from '@/components/projects/ConstructionScroll'
 import FeaturedProjects from '@/components/sections/FeaturedProjects'
 import ConstellationSection from '@/components/sections/ConstellationSection'
 import InteractiveMap from '@/components/sections/InteractiveMap'
@@ -14,7 +17,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      <CinematicHero />
+      <StorySection />
+      <CategoryCards />
+      <ConstructionScroll />
       <FeaturedProjects />
       <ConstellationSection />
       <InteractiveMap />

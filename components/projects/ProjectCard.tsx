@@ -1,9 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import SafeImage from '@/components/ui/SafeImage'
-import { motion } from 'framer-motion'
-import { MapPin, ArrowRight } from 'lucide-react'
 
 interface ProjectCardProps {
   project: {
@@ -19,71 +18,28 @@ interface ProjectCardProps {
   }
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
-  const formatPrice = (price: number) => {
-    if (price >= 10000000) {
-      return `₹${(price / 10000000).toFixed(1)} Cr`
-    } else if (price >= 100000) {
-      return `₹${(price / 100000).toFixed(1)} L`
-    }
-    return `₹${price.toLocaleString()}`
-  }
+const formatPrice = (price: number) => {
+  if (price >= 10000000) return `₹${(price / 10000000).toFixed(1)} Cr`
+  if (price >= 100000) return `₹${(price / 100000).toFixed(1)} L`
+  return `₹${price.toLocaleString()}`
+}
 
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Link href={`/projects/${project.category}/${project.slug}`}>
-      <motion.div
-        whileHover={{ y: -8 }}
-        className="bg-white rounded-xl overflow-hidden shadow-lg card-hover"
-      >
-        <div className="relative h-64 overflow-hidden">
-          <SafeImage
-            src={project.hero_image_url || '/images/placeholder-project.jpg'}
-            alt={project.name}
-            fill
-            className="object-cover group-hover:scale-110 transition-transform duration-500"
-          />
-          <div className="absolute top-4 left-4">
-            <span className="bg-prestige-gold text-prestige-navy px-3 py-1 rounded-full text-sm font-semibold capitalize">
-              {project.category}
-            </span>
-          </div>
-          <div className="absolute top-4 right-4">
-            <span className={`px-3 py-1 rounded-full text-sm font-semibold ${project.status === 'ongoing' ? 'bg-green-500 text-white' :
-                project.status === 'completed' ? 'bg-blue-500 text-white' :
-                  'bg-yellow-500 text-white'
-              }`}>
-              {project.status}
-            </span>
-          </div>
-        </div>
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-prestige-navy mb-2 group-hover:text-prestige-gold transition-colors">
-            {project.name}
-          </h3>
-          <div className="flex items-center text-gray-600 mb-4">
-            <MapPin size={16} className="mr-1" />
-            <span className="text-sm">{project.city}</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-2xl font-bold text-prestige-gold">
-                {formatPrice(project.price_min)}
-              </p>
-              {project.price_max && project.price_max > project.price_min && (
-                <p className="text-sm text-gray-600">
-                  - {formatPrice(project.price_max)}
-                </p>
-              )}
-            </div>
-            <ArrowRight className="text-prestige-gold group-hover:translate-x-2 transition-transform" />
-          </div>
-        </div>
-      </motion.div>
+    <Link href={`/projects/${project.category}/${project.slug}`} className="group block no-underline">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem]">
+        <SafeImage src={project.hero_image_url || '/images/placeholder-project.jpg'} alt={project.name} fill className="object-cover transition-transform duration-1000 group-hover:scale-110" />
+        <span className="absolute bottom-4 left-4 rounded-full bg-prestige-cream px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-950">{project.category} · {project.status}</span>
+        <span className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-slate-50 transition-colors group-hover:bg-amber-600"><ArrowUpRight size={18} /></span>
+      </div>
+      <div className="flex items-baseline justify-between gap-4 border-b border-slate-950/20 py-4">
+        <h3 className="text-3xl text-slate-950">{project.name}</h3>
+        <p className="whitespace-nowrap text-sm font-semibold text-amber-600">
+          {formatPrice(project.price_min)}
+          {project.price_max && project.price_max > project.price_min ? ` – ${formatPrice(project.price_max)}` : ''}
+        </p>
+      </div>
+      <p className="mt-3 text-xs uppercase tracking-[0.2em] text-gray-500">{project.city}</p>
     </Link>
   )
 }
-
-
-
-
-
